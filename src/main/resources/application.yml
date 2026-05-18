@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: k-knowledge-app # 사용자의 description에 맞춰 변경
+
+  # 데이터베이스 설정 (PostgreSQL)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: devuser
+    password: devpassword
+    driver-class-name: org.postgresql.Driver
+
+  # JPA 설정
+  jpa:
+    hibernate:
+      ddl-auto: update # 엔티티 변경 시 테이블 자동 업데이트
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true # 실행되는 SQL을 예쁘게 출력
+        show_sql: true   # 실행되는 SQL을 콘솔에 출력
+
+  # Spring AI Ollama 연동 (Llama 3.1 & BGE-M3)
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.1
+      embedding:
+        options:
+          model: bge-m3
+
+  # Redis 설정 (비동기 처리를 위한 Stream 용도)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+app:
+  storage:
+    location: /home/${user.name}/projects/k-knowledge-service/uploads
